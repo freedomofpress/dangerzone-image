@@ -191,19 +191,14 @@ jobs:
         working-directory: ${{ runner.temp }}/digests
         env:
           IMAGE: ${{ needs.build.outputs.image }}
-          DEBIAN_ARCHIVE_DATE: ${{ needs.build.outputs.debian_archive_date }}
         run: |
           DIGESTS=$(printf "${IMAGE}@sha256:%s " *)
-          # NOTE: The following command does NOT actually add annotations to the root manifest yet.
-          # See https://github.com/freedomofpress/dangerzone/issues/1270#issuecomment-3382134379
           docker buildx imagetools create \
-              --annotation "manifest-descriptor:rocks.dangerzone.debian_archive_date=${DEBIAN_ARCHIVE_DATE}" \
               -t "${IMAGE}" \
               ${DIGESTS} || \
           # In case of failures, try to --append instead \
           docker buildx imagetools create \
               --append \
-              --annotation "manifest-descriptor:rocks.dangerzone.debian_archive_date=${DEBIAN_ARCHIVE_DATE}" \
               -t "${IMAGE}" \
               ${DIGESTS}
 
