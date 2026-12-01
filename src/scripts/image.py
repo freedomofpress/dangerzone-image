@@ -39,7 +39,7 @@ CONTAINER_RUNTIME = "podman"
 ANNOTATION_DATE = "rocks.dangerzone.debian_archive_date={date}"
 CACHE_DIR = Path(tempfile.gettempdir()) / "dangerzone-reproduce-cache"
 CACHE_TTL = timedelta(hours=2)
-BUILDKIT_IMAGE = "docker.io/moby/buildkit:0.30.0@sha256:0168606be2315b7c807a03b3d8aa79beefdb31c98740cebdffdfeebf31190c9f"
+BUILDKIT_IMAGE = "docker.io/moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c"
 
 
 # NOTE: You can grab the SLSA attestation for an image/tag pair with the following
@@ -278,8 +278,9 @@ def get_debian_archive_date(digest):
     annotations = manifest.get("annotations")
     if not annotations:
         raise RuntimeError(
-            f"Image {digest} is a multi-platform manifest index and does not contain "
-            "top-level annotations. Use a specific platform image digest instead "
+            f"Image {digest} does not contain top-level annotations. Multi-platform "
+            "images built before 2026-12 only carry annotations on their platform "
+            "manifests. Use a specific platform image digest instead "
             "(e.g., ghcr.io/repo@sha256:<platform-digest>), or provide the date manually "
             "with --debian-archive-date."
         )

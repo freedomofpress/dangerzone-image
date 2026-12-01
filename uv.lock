@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.10"
 
 [[package]]
@@ -182,7 +182,7 @@ dev = [
     { name = "pytest" },
     { name = "pytest-asyncio" },
     { name = "pytest-test-groups" },
-    { name = "repro-build" },
+    { name = "repro-build", specifier = ">=2.0.0" },
     { name = "ruff" },
     { name = "ty" },
 ]
@@ -192,7 +192,7 @@ name = "exceptiongroup"
 version = "1.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/50/79/66800aadf48771f6b62f7eb014e352e5d06856655206165d775e675a02c9/exceptiongroup-1.3.1.tar.gz", hash = "sha256:8b412432c6055b0b7d14c310000ae93352ed6754f70fa8f7c34141f91c4e3219", size = 30371, upload-time = "2025-11-21T23:01:54.787Z" }
 wheels = [
@@ -448,11 +448,11 @@ wheels = [
 
 [[package]]
 name = "repro-build"
-version = "1.0.0"
+version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/c8/47/eafbc589a4330a2dba41372950e4a475d42b1ad1487500068a616e729a90/repro_build-1.0.0.tar.gz", hash = "sha256:fe126c38c4952c1ee7980ee71e32099d92b60a5e9949ab808da88af0954875be", size = 23815, upload-time = "2026-05-05T13:02:45.155Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b5/87/3fca20823c0f7dd8b3fdb11da63f3b559ee657e32d99bc70a78e85661b7f/repro_build-2.0.0.tar.gz", hash = "sha256:11af8e3662680f679aee15486584e546d0a37404022bcfb6d56d8a3023c1cb59", size = 24148, upload-time = "2026-08-04T12:42:40.502Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ff/4d/cf52471ed1f67d45dd55e6c8c822be6501bb700bd04010951a7619d23f9a/repro_build-1.0.0-py3-none-any.whl", hash = "sha256:87697d863c6b43d852c38440f347d8c876838c9a1bd0b8cce4f018d8ef8c604a", size = 19559, upload-time = "2026-05-05T13:02:44.005Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/e8/38da5ae1ab78d40618c9f1c1d38226c33a1c1b73635de73f38d8aaf01bda/repro_build-2.0.0-py3-none-any.whl", hash = "sha256:71566ce6bf61fb0660f1915340ec8056586c24d27ec0af363ed17be2f21c2b0b", size = 19933, upload-time = "2026-08-04T12:42:39.279Z" },
 ]
 
 [[package]]
