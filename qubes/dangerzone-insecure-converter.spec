@@ -19,10 +19,6 @@ URL:            https://dangerzone.rocks
 Source:         dangerzone-image-%{version}.tar.gz
 BuildArch:      noarch
 
-# TODO: Check what's the actual description that's recorded in the RPM package.
-%description
-Internal (INSECURE!) Dangerzone document to pixels conversion
-
 ################################################################################
 # Package Requirements
 
@@ -34,6 +30,10 @@ Requires:       libreoffice
 
 ################################################################################
 # Package Build Instructions
+
+# TODO: Check what's the actual description that's recorded in the RPM package.
+%description
+Internal (INSECURE!) Dangerzone document to pixels conversion
 
 %prep
 %autosetup -p1 -n dangerzone-insecure-converter-%{version}
