@@ -28,6 +28,10 @@ BuildRequires:  python3-devel
 # Runtime requirements for converting Office documents
 Requires:       libreoffice
 
+# Pick any of the Python magic libraries, as discussed in
+# https://github.com/freedomofpress/dangerzone/issues/1629
+Requires:       (python3dist(python-magic) or python3dist(file-magic))
+
 ################################################################################
 # Package Build Instructions
 
@@ -37,6 +41,9 @@ Internal (INSECURE!) Dangerzone document to pixels conversion
 
 %prep
 %autosetup -p1 -n dangerzone-insecure-converter-%{version}
+# Remove `python-magic` from the Python dependencies, so that the RPM does not
+# get an auto-generated `python3dist(python-magic)` requirement.
+sed -i '/^\s*"python-magic",\?\s*$/d' pyproject.toml
 
 %generate_buildrequires
 %pyproject_buildrequires
