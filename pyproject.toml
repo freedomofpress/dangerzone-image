@@ -21,7 +21,7 @@ dev = [
     "mazette",
     "pytest",
     "pytest-asyncio",
-    "repro-build",
+    "repro-build>=2.0.0",
     "pytest-test-groups",
     "ruff",
     "ty",

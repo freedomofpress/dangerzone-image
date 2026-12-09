@@ -121,15 +121,15 @@ jobs:
 
       - name: Build and push by digest
         id: build
-        uses: freedomofpress/repro-build@b4c783c4458bbd0ee430f516e0ed3a60108e61da # 1.0.0
+        uses: freedomofpress/repro-build@9987861aa56cdd7d75baa5dbdb7d7b6d719f1653 # 2.0.0
         with:
           context: ./src/
           file: Dockerfile
           platforms: ${{ matrix.platform.name }}
-          buildkit_image: docker.io/moby/buildkit:0.30.0@sha256:0168606be2315b7c807a03b3d8aa79beefdb31c98740cebdffdfeebf31190c9f
+          buildkit_image: docker.io/moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c
           source_date_epoch: ${{ needs.prepare.outputs.source_date_epoch }}
           push: true
-          outputs: type=image,"name=${{ inputs.registry }}/${{ needs.prepare.outputs.image_name }}",push-by-digest=true,push=true,name-canonical=true
+          outputs: type=image,"name=${{ inputs.registry }}/${{ needs.prepare.outputs.image_name }}",push-by-digest=true,push=true,name-canonical=true,oci-mediatypes=true
           build-args: DEBIAN_ARCHIVE_DATE=${{ needs.prepare.outputs.debian_archive_date }}
           annotations: rocks.dangerzone.debian_archive_date=${{ needs.prepare.outputs.debian_archive_date }}
           cache: true
@@ -191,14 +191,17 @@ jobs:
         working-directory: ${{ runner.temp }}/digests
         env:
           IMAGE: ${{ needs.build.outputs.image }}
+          DEBIAN_ARCHIVE_DATE: ${{ needs.build.outputs.debian_archive_date }}
         run: |
           DIGESTS=$(printf "${IMAGE}@sha256:%s " *)
           docker buildx imagetools create \
+              --annotation "index:rocks.dangerzone.debian_archive_date=${DEBIAN_ARCHIVE_DATE}" \
               -t "${IMAGE}" \
               ${DIGESTS} || \
           # In case of failures, try to --append instead \
           docker buildx imagetools create \
               --append \
+              --annotation "index:rocks.dangerzone.debian_archive_date=${DEBIAN_ARCHIVE_DATE}" \
               -t "${IMAGE}" \
               ${DIGESTS}
 
@@ -275,7 +278,7 @@ jobs:
           persist-credentials: false
 
       - name: Reproduce and verify image
-        uses: freedomofpress/repro-build/verify@e3539de5c53c198f897fe6053ec2662f8f0e9bf3 # 1.1.0
+        uses: freedomofpress/repro-build/verify@9987861aa56cdd7d75baa5dbdb7d7b6d719f1653 # 2.0.0
         with:
           target_image: ${{ needs.merge.outputs.image }}@${{ needs.merge.outputs[format('digest_{0}', matrix.platform.arch)] }}
           file: Dockerfile
@@ -287,7 +290,7 @@ jobs:
           # NOTE: Use the same pinned BuildKit image as the build step, so that
           # this check verifies our builds are deterministic and cannot break
           # due to an unrelated upstream BuildKit release.
-          buildkit_image: docker.io/moby/buildkit:0.30.0@sha256:0168606be2315b7c807a03b3d8aa79beefdb31c98740cebdffdfeebf31190c9f
+          buildkit_image: docker.io/moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c
           annotations: rocks.dangerzone.debian_archive_date=${{ needs.merge.outputs.debian_archive_date }}
 
   sign:

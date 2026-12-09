@@ -34,6 +34,14 @@ make Dockerfile
 Updating `Dockerfile` without bumping `Dockerfile.in` is detected and should
 trigger a CI error.
 
+## Image format
+
+Since December 2026, images use [OCI media types] for their manifests and image index, instead of the legacy Docker media types.
+
+Note that `dangerzone-image prepare-archive` only supports OCI image indexes since Dangerzone 0.11.1.
+
+[OCI media types]: https://github.com/opencontainers/image-spec/blob/main/media-types.md
+
 ## Reproducing the image
 
 For a simple way to reproduce a Dangerzone container image, you can checkout the
@@ -68,13 +76,23 @@ Getting the Debian archive date:
 
 ```bash
 DIGEST=<digest>
-LAYER=$(crane manifest ghcr.io/freedomofpress/dangerzone/v1@${DIGEST?} \
-  | jq -r '.manifests[0].digest')
-crane manifest ghcr.io/freedomofpress/dangerzone/v1@${LAYER?} \
+crane manifest ghcr.io/freedomofpress/dangerzone/v1@${DIGEST?} \
   | jq -r '.annotations."rocks.dangerzone.debian_archive_date"'
 ```
 
 This should return a date like `20251008`.
+
+> [!NOTE]
+> Images built before December 2026 use Docker media types, and only carry annotations on their platform-specific manifests, not on the root manifest list.
+> For these images, first get the digest of a platform manifest, and read the annotation from there:
+>
+> ```bash
+> DIGEST=<digest>
+> LAYER=$(crane manifest ghcr.io/freedomofpress/dangerzone/v1@${DIGEST?} \
+>   | jq -r '.manifests[0].digest')
+> crane manifest ghcr.io/freedomofpress/dangerzone/v1@${LAYER?} \
+>   | jq -r '.annotations."rocks.dangerzone.debian_archive_date"'
+> ```
 
 > [!TIP]
 > You can pass the full image name and the `--debian-archive-date autodetect`
