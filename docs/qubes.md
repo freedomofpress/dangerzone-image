@@ -2,6 +2,12 @@
 
 ## Build an RPM package
 
+> [!IMPORTANT]
+> The following instructions run in a Fedora environment. The package produced
+> by this environment can be installed only on the same Fedora version, due to
+> byte-compilation requirements. If you need to target multiple Fedora versions,
+> build the package in the respective environments.
+
 ### From a Fedora environment
 
 Install some dependencies first:
